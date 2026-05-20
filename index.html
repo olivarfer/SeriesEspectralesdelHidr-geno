@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Series espectrales del hidrógeno</title>
+    <link rel="stylesheet" href="styles.css?v=7">
+  </head>
+  <body>
+    <nav class="top-nav" aria-label="Navegación principal">
+      <a href="#simulador">Simulador</a>
+      <a href="#teoria">Teoría</a>
+      <a href="#formulas">Fórmulas</a>
+      <a href="#manual">Manual</a>
+      <a href="#calculadora">Calculadora</a>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false">Modo claro</button>
+    </nav>
+
+    <main class="app-shell">
+      <section class="hero" id="simulador">
+        <div>
+          <p class="eyebrow">Simulador interactivo</p>
+          <h1>Series espectrales del hidrógeno</h1>
+          <p class="intro">
+            Explora cómo las transiciones electrónicas producen líneas UV,
+            visibles e infrarrojas usando la fórmula de Rydberg.
+          </p>
+        </div>
+        <div class="hero-stats" aria-label="Resumen de la transición seleccionada">
+          <span id="selectedTransition">3 → 2</span>
+          <strong id="selectedWavelength">656.47 nm</strong>
+          <small id="selectedRegion">Visible</small>
+        </div>
+      </section>
+
+      <section class="controls" aria-label="Controles del simulador">
+        <label>
+          Serie
+          <select id="seriesSelect"></select>
+        </label>
+        <label>
+          Nivel superior n₂
+          <input id="n2Range" type="range" min="2" max="18" value="3">
+          <span id="n2Value" class="value-pill">3</span>
+        </label>
+        <label>
+          Nivel máximo
+          <input id="nMaxRange" type="range" min="4" max="24" value="12">
+          <span id="nMaxValue" class="value-pill">12</span>
+        </label>
+        <label>
+          Vista
+          <select id="viewMode">
+            <option value="all">Todas las líneas</option>
+            <option value="selected">Resaltar transición</option>
+            <option value="visible">Solo visible</option>
+          </select>
+        </label>
+      </section>
+
+      <section class="main-grid">
+        <article class="panel spectrum-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Espectro</p>
+              <h2 id="spectrumTitle">Serie de Balmer</h2>
+            </div>
+            <p id="seriesDescription" class="muted"></p>
+          </div>
+          <div class="region-scale" aria-hidden="true">
+            <span>UV</span>
+            <span>Visible</span>
+            <span>IR</span>
+          </div>
+          <svg id="spectrumSvg" role="img" aria-label="Líneas espectrales calculadas"></svg>
+        </article>
+
+        <article class="panel levels-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Modelo de Bohr</p>
+              <h2>Niveles de energía</h2>
+            </div>
+            <p class="muted">La flecha indica la emisión del fotón.</p>
+          </div>
+          <svg id="levelsSvg" role="img" aria-label="Transición entre niveles de energía"></svg>
+        </article>
+      </section>
+
+      <section class="main-grid lower-grid">
+        <article class="panel explanation">
+          <p class="eyebrow">Guía rápida</p>
+          <h2>Qué está pasando</h2>
+          <div id="explanationText"></div>
+        </article>
+
+        <article class="panel table-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Datos</p>
+              <h2>Tabla de líneas</h2>
+            </div>
+            <p class="muted">λ, frecuencia y energía del fotón.</p>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Transición</th>
+                  <th>λ (nm)</th>
+                  <th>Frecuencia (Hz)</th>
+                  <th>Energía (eV)</th>
+                  <th>Región</th>
+                </tr>
+              </thead>
+              <tbody id="linesTable"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <section class="info-section" id="teoria">
+        <div class="section-heading">
+          <p class="eyebrow">Teoría</p>
+          <h2>Fundamento físico del espectro del hidrógeno</h2>
+          <p class="muted">El simulador se basa en el modelo de Bohr y en la cuantización de la energía del electrón.</p>
+        </div>
+        <div class="theory-layout">
+          <article class="panel theory-card">
+            <h3>1. Niveles cuantizados</h3>
+            <p>En el átomo de hidrógeno el electrón no puede tener cualquier energía. Solo puede ocupar niveles específicos, representados por números enteros n = 1, 2, 3...</p>
+            <p>El nivel n = 1 es el estado fundamental. Los niveles mayores tienen energía menos negativa y están más cerca de la ionización.</p>
+          </article>
+          <article class="panel theory-card">
+            <h3>2. Emisión de luz</h3>
+            <p>Cuando el electrón pasa de un nivel alto n₂ a un nivel bajo n₁, pierde energía. Esa diferencia se libera como un fotón.</p>
+            <p>La energía del fotón determina su frecuencia y su longitud de onda. Por eso cada transición produce una línea espectral concreta.</p>
+          </article>
+          <article class="panel theory-card">
+            <h3>3. Series espectrales</h3>
+            <p>Una serie agrupa transiciones que terminan en el mismo nivel. Lyman termina en n = 1, Balmer en n = 2, Paschen en n = 3, y así sucesivamente.</p>
+            <p>Balmer es especial para clase porque varias de sus líneas están dentro del rango visible.</p>
+          </article>
+          <article class="panel theory-card">
+            <h3>4. Color y región</h3>
+            <p>Longitudes de onda cortas corresponden a fotones más energéticos, como el ultravioleta. Longitudes de onda largas corresponden a fotones menos energéticos, como el infrarrojo.</p>
+            <p>El simulador marca la zona visible entre 380 nm y 750 nm para comparar rápidamente qué transiciones se pueden observar con el ojo humano.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="info-section" id="formulas">
+        <div class="section-heading">
+          <p class="eyebrow">Fórmulas explicadas</p>
+          <h2>De la transición al color de la línea</h2>
+          <p class="muted">Estas relaciones conectan el salto electrónico con la longitud de onda, frecuencia y energía del fotón emitido.</p>
+        </div>
+        <div class="formula-grid">
+          <article class="panel formula-card">
+            <h3>Fórmula de Rydberg</h3>
+            <div class="formula">1/λ = Rₕ(1/n₁² − 1/n₂²)</div>
+            <p>Calcula la longitud de onda de una línea del hidrógeno. El nivel final es n₁ y el nivel inicial debe ser mayor: n₂ &gt; n₁.</p>
+          </article>
+          <article class="panel formula-card">
+            <h3>Frecuencia del fotón</h3>
+            <div class="formula">f = c/λ</div>
+            <p>Después de obtener λ en metros, se divide la velocidad de la luz entre esa longitud de onda.</p>
+          </article>
+          <article class="panel formula-card">
+            <h3>Energía del fotón</h3>
+            <div class="formula">E = hf = hc/λ</div>
+            <p>La energía aumenta cuando la longitud de onda disminuye. Por eso las líneas UV tienen más energía que las IR.</p>
+          </article>
+          <article class="panel formula-card">
+            <h3>Regiones del espectro</h3>
+            <div class="formula">UV &lt; 380 nm · Visible 380-750 nm · IR &gt; 750 nm</div>
+            <p>La zona visible se resalta en el simulador para comparar qué líneas pueden ser vistas por el ojo humano.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="info-section" id="manual">
+        <div class="section-heading">
+          <p class="eyebrow">Manual de usuario</p>
+          <h2>Guía de operación del simulador</h2>
+          <p class="muted">Este manual explica qué hace cada elemento de la interfaz y cómo usarlo para interpretar las series espectrales.</p>
+        </div>
+        <div class="manual-book">
+          <article class="panel manual-chapter">
+            <h3>Panel de resumen</h3>
+            <dl>
+              <div><dt>Transición seleccionada</dt><dd>Muestra el salto electrónico activo, escrito como n₂ → n₁. El primer número es el nivel inicial y el segundo el nivel final.</dd></div>
+              <div><dt>Longitud de onda</dt><dd>Indica la λ del fotón emitido por esa transición. Este valor permite ubicar la línea en UV, visible o IR.</dd></div>
+              <div><dt>Región espectral</dt><dd>Clasifica automáticamente la transición como ultravioleta, visible o infrarroja.</dd></div>
+            </dl>
+          </article>
+          <article class="panel manual-chapter">
+            <h3>Controles principales</h3>
+            <dl>
+              <div><dt>Serie</dt><dd>Cambia el nivel final n₁. Lyman termina en n = 1, Balmer en n = 2, Paschen en n = 3, Brackett en n = 4, Pfund en n = 5 y Humphreys en n = 6.</dd></div>
+              <div><dt>Nivel superior n₂</dt><dd>Selecciona la transición que se quiere analizar. Al moverlo cambian el resumen, la flecha de niveles y la fila resaltada de la tabla.</dd></div>
+              <div><dt>Nivel máximo</dt><dd>Controla cuántas transiciones se calculan para la serie. Un valor mayor muestra más líneas espectrales.</dd></div>
+              <div><dt>Vista</dt><dd>Permite ver todas las líneas, resaltar solo la transición seleccionada o filtrar únicamente las líneas de la región visible.</dd></div>
+            </dl>
+          </article>
+          <article class="panel manual-chapter">
+            <h3>Gráfica del espectro</h3>
+            <dl>
+              <div><dt>Líneas verticales</dt><dd>Cada línea representa una transición electrónica. Su posición horizontal corresponde a la longitud de onda en nanómetros.</dd></div>
+              <div><dt>Altura de la línea</dt><dd>Representa la energía del fotón en eV. Líneas más altas corresponden a fotones más energéticos.</dd></div>
+              <div><dt>Zona visible</dt><dd>La franja resaltada marca aproximadamente de 380 nm a 750 nm. Las líneas dentro de esa franja pueden asociarse con colores visibles.</dd></div>
+              <div><dt>Etiquetas</dt><dd>Los números sobre las líneas indican la transición, por ejemplo 3 → 2.</dd></div>
+            </dl>
+          </article>
+          <article class="panel manual-chapter">
+            <h3>Modelo de niveles</h3>
+            <dl>
+              <div><dt>Niveles n</dt><dd>Las líneas horizontales representan niveles de energía permitidos para el electrón del hidrógeno.</dd></div>
+              <div><dt>Valores de energía</dt><dd>A la derecha aparece la energía aproximada de cada nivel en eV. Los niveles altos están más cerca de 0 eV.</dd></div>
+              <div><dt>Flecha amarilla</dt><dd>Muestra la emisión: el electrón baja desde n₂ hasta n₁ y libera un fotón.</dd></div>
+            </dl>
+          </article>
+          <article class="panel manual-chapter">
+            <h3>Tabla y calculadora</h3>
+            <dl>
+              <div><dt>Tabla de líneas</dt><dd>Presenta los resultados numéricos de cada transición: λ, frecuencia, energía y región. La fila resaltada coincide con n₂ seleccionado.</dd></div>
+              <div><dt>Calculadora de Rydberg</dt><dd>Permite calcular una transición específica escribiendo n₁ y n₂. Para emisión debe cumplirse n₂ &gt; n₁.</dd></div>
+              <div><dt>Mensaje de error</dt><dd>Aparece cuando los niveles escritos no forman una transición de emisión válida.</dd></div>
+            </dl>
+          </article>
+        </div>
+      </section>
+
+      <section class="info-section calculator-section" id="calculadora">
+        <div class="section-heading">
+          <p class="eyebrow">Calculadora de Rydberg</p>
+          <h2>Calcula una transición personalizada</h2>
+          <p class="muted">Escribe los niveles cuánticos y la calculadora obtiene λ, frecuencia, energía y región espectral.</p>
+        </div>
+        <div class="calculator-layout">
+          <form class="panel calculator-form" id="rydbergForm">
+            <label>
+              Nivel final n₁
+              <input id="calcN1" type="number" min="1" max="20" step="1" value="2">
+            </label>
+            <label>
+              Nivel inicial n₂
+              <input id="calcN2" type="number" min="2" max="40" step="1" value="3">
+            </label>
+            <button type="submit">Calcular transición</button>
+            <p id="calcError" class="calc-error" role="alert"></p>
+          </form>
+          <article class="panel calculator-result" aria-live="polite">
+            <p class="eyebrow">Resultado</p>
+            <h3 id="calcTransition">3 → 2</h3>
+            <dl>
+              <div>
+                <dt>Longitud de onda</dt>
+                <dd id="calcLambda">656.47 nm</dd>
+              </div>
+              <div>
+                <dt>Frecuencia</dt>
+                <dd id="calcFrequency">4.567e+14 Hz</dd>
+              </div>
+              <div>
+                <dt>Energía</dt>
+                <dd id="calcEnergy">1.889 eV</dd>
+              </div>
+              <div>
+                <dt>Región</dt>
+                <dd id="calcRegion">Visible</dd>
+              </div>
+            </dl>
+            <p id="calcInterpretation" class="muted"></p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js?v=7"></script>
+  </body>
+</html>
